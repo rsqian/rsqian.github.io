@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rose</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --limestone:#E9ECEF; --ink:#0B1F3A; --slate:#4A5A6E; --amber:#E0A800; --teal:#0F766E; --rule:#C8D0D9; --square:rgba(11,31,58,.07);
+  --head:"Familjen Grotesk","Helvetica Neue",Arial,sans-serif;
+  --body:"Newsreader",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{--limestone:#0B1320; --ink:#E8EDF3; --slate:#9FB0C3; --amber:#F2C230; --teal:#5EC4BA; --rule:#223046; --square:rgba(232,237,243,.06); color-scheme:dark}
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--limestone);color:var(--ink);font:1.2rem/1.65 var(--body)}
+main{max-width:52rem;margin:0 auto;padding:3.5rem 1.25rem 6rem}
+h1,h2,h3,summary{font-family:var(--head)}
+a{color:inherit}
+a:focus-visible,summary:focus-visible,.replay:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+p{margin:.4rem 0}
+.soft{color:var(--slate)}
+
+/* hero */
+.hero{display:grid;gap:2.5rem;align-items:end}
+@media (min-width:44rem){.hero{grid-template-columns:minmax(0,1fr) 19rem}}
+h1{font-size:clamp(4.5rem,17vw,9rem);line-height:.9;font-weight:700;letter-spacing:-.045em;margin:0}
+.lede{font-size:1.35rem;max-width:26rem;margin:1.4rem 0 0;color:var(--slate)}
+.replay{display:block;width:min(100%,19rem);padding:0;border:0;background:none;cursor:pointer;color:var(--ink)}
+.replay svg{display:block;width:100%;height:auto;border:1.5px solid var(--ink)}
+.tour{fill:none;stroke:var(--amber);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+
+h2{font-size:1.6rem;font-weight:700;margin:5rem 0 .2rem;letter-spacing:-.01em}
+.sub{margin:0 0 1.2rem}
+
+/* projects */
+.proj{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.5rem;align-items:center;padding:1.6rem 0;border-top:1.5px solid var(--ink);text-decoration:none}
+.proj:last-of-type{border-bottom:1.5px solid var(--ink)}
+.proj h3{font-size:1.6rem;margin:0 0 .2rem;letter-spacing:-.01em}
+.proj:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.go{display:inline-block;margin-top:.5rem;font:700 1rem var(--head);color:var(--teal)}
+.proj.soon{cursor:default}
+.proj.soon:hover h3{text-decoration:none}
+.proj.soon .go{color:var(--slate)}
+.mini{display:grid;grid-template-columns:repeat(8,1fr);width:7.5rem;border:1.5px solid var(--ink)}
+.mini i{aspect-ratio:1}
+
+/* notebook */
+details{border-top:1px solid var(--rule);padding:1.1rem 0}
+details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:1.5rem minmax(0,1fr) auto;column-gap:.25rem;align-items:baseline;font-size:1.4rem;font-weight:700}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";color:var(--teal)}
+details[open] summary::before{content:"\2212"}
+summary small{grid-column:2;font:400 1.05rem var(--body);color:var(--slate)}
+.count{font:500 .95rem var(--head);color:var(--slate)}
+.slot{margin:.9rem 0 0 1.75rem}
+.entry{padding:.9rem 0;border-top:1px dashed var(--rule)}
+.entry:first-child{border-top:0}
+.entry h4{margin:0;font:700 1.1rem var(--head)}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div>
+      <h1>Rose</h1>
+      <p class="lede">Math problems, music, and notes on how I think about AI, plus a few small things I have built.</p>
+    </div>
+    <button class="replay" id="replay" type="button" aria-label="Replay the knight’s tour animation"></button>
+  </header>
+
+  <h2>Projects</h2>
+  <p class="soft sub">Each one lives on its own page.</p>
+  <a class="proj" data-link="knight">
+    <div>
+      <h3>Knight games</h3>
+      <p class="soft">A distance heatmap, a fork puzzle, and a chase after a drunk knight. All played on one page.</p>
+      <span class="go"></span>
+    </div>
+    <div class="mini" id="mini" aria-hidden="true"></div>
+  </a>
+  <a class="proj" data-link="fraud">
+    <div>
+      <h3>PyMC fraud detection</h3>
+      <p class="soft">Won Best PyMC Engineer at the hackathon. A Bayesian fraud detection project for Crestline Community Bank, built with PyMC.</p>
+      <span class="go"></span>
+    </div>
+  </a>
+
+  <h2>Notebook</h2>
+  <p class="soft sub">Short entries that grow over time. Open one to read it.</p>
+
+  <details>
+    <summary>Math problems <span class="count"></span><small>Problems I have worked through, and the idea that unlocked each one.</small></summary>
+    <div class="slot">
+      <!-- To add an entry, copy this block and paste it above this comment:
+      <div class="entry">
+        <h4>Problem title</h4>
+        <p>The problem statement.</p>
+        <p class="soft">Where I got stuck, and what finally worked.</p>
+      </div>
+      -->
+    </div>
+  </details>
+
+  <details>
+    <summary>Music <span class="count"></span><small>What I am playing, listening to, and learning.</small></summary>
+    <div class="slot">
+      <!-- Copy the entry block from Math problems to add one here. -->
+    </div>
+  </details>
+
+  <details>
+    <summary>AI thinking <span class="count"></span><small>Notes on how I reason about models.</small></summary>
+    <div class="slot">
+      <!-- Copy the entry block from Math problems to add one here. -->
+    </div>
+  </details>
+</main>
+
+<script>
+// Where each project goes. Leave a link empty to show "Page coming soon".
+const LINKS = {
+  knight: "https://rsqian.github.io/Chess_Knight_heatmap/",
+  fraud: "https://rsqian.github.io/pymc_fraud_detection/"
+};
+document.querySelectorAll(".proj").forEach(el => {
+  const url = LINKS[el.dataset.link], go = el.querySelector(".go");
+  if (url) { el.href = url; go.textContent = "Open the project"; }
+  else { el.classList.add("soon"); el.setAttribute("aria-disabled", "true"); go.textContent = "Page coming soon"; }
+});
+
+// Entry counts for the notebook slots.
+document.querySelectorAll("details").forEach(d => {
+  const n = d.querySelectorAll(".entry").length;
+  d.querySelector(".count").textContent = n === 0 ? "No entries yet" : n === 1 ? "1 entry" : n + " entries";
+});
+
+// Hero: a closed knight's tour (64 squares, each visited once) drawn across the board.
+const TOUR = [10,0,17,32,49,59,53,63,46,61,55,38,23,6,12,2,8,25,40,57,51,34,24,9,3,13,7,22,39,54,44,29,19,4,14,31,21,15,5,11,1,16,26,36,42,27,33,48,58,41,56,50,60,43,28,18,35,52,62,45,30,47,37,20];
+const pts = TOUR.map(i => [(i % 8) * 10 + 5, (7 - Math.floor(i / 8)) * 10 + 5]);
+let squares = "";
+for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++)
+  if ((r + f) % 2 === 0) squares += '<rect x="' + f * 10 + '" y="' + r * 10 + '" width="10" height="10" fill="var(--square)"/>';
+const d = pts.map((p, k) => (k ? "L" : "M") + p[0] + " " + p[1]).join("");
+const btn = document.getElementById("replay");
+btn.innerHTML = '<svg viewBox="0 0 80 80" aria-hidden="true">' + squares +
+  '<path class="tour" id="tour" d="' + d + '"/><circle cx="' + pts[0][0] + '" cy="' + pts[0][1] + '" r="1.8" fill="var(--ink)"/></svg>';
+const tour = document.getElementById("tour");
+let len = 0; for (let k = 1; k < pts.length; k++) len += Math.hypot(pts[k][0] - pts[k-1][0], pts[k][1] - pts[k-1][1]);
+const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function drawTour() {
+  if (calm) return;
+  tour.style.transition = "none";
+  tour.style.strokeDasharray = len;
+  tour.style.strokeDashoffset = len;
+  tour.getBoundingClientRect();                       // force a reflow so the reset sticks
+  tour.style.transition = "stroke-dashoffset 6s cubic-bezier(.45,.05,.3,1)";
+  tour.style.strokeDashoffset = 0;
+}
+btn.addEventListener("click", drawTour);
+drawTour();
+
+// Small distance heatmap on the Knight games row (knight on d4).
+const COLORS = ["#fde725","#7ad151","#22a884","#2a788e","#414487","#472d7b","#440154"];
+const dist = Array(64).fill(-1); dist[27] = 0; const q = [27];
+for (let h = 0; h < q.length; h++) {
+  const x = q[h] % 8, y = Math.floor(q[h] / 8);
+  for (const [dx, dy] of [[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]]) {
+    const nx = x + dx, ny = y + dy;
+    if (nx < 0 || nx > 7 || ny < 0 || ny > 7) continue;
+    const n = ny * 8 + nx;
+    if (dist[n] === -1) { dist[n] = dist[q[h]] + 1; q.push(n); }
+  }
+}
+const mini = document.getElementById("mini");
+for (let r = 7; r >= 0; r--) for (let f = 0; f < 8; f++) {
+  const c = document.createElement("i"); c.style.background = COLORS[dist[r * 8 + f]]; mini.appendChild(c);
+}
+</script>
+</body>
+</html>
