@@ -141,7 +141,8 @@ summary small{grid-column:2;font:400 1.05rem var(--body);color:var(--slate)}
   <details data-noun="entry">
     <summary>Random thoughts <span class="count"></span><small>Short notes that don’t fit anywhere else.</small></summary>
     <div class="slot">
-      <!-- Copy the entry block from Math problems to add one here. -->
+      <a class="link" href="thoughts/calligraphy-flourishes.html"><span class="t">Thoughts on the principles of calligraphy flourishes</span><span class="d">Spaces, angles, and balance, and why flourishes are like blossoms.</span></a>
+      <!-- To add a note, copy the link above, change its title, description, and address, and point it at a new page in the thoughts folder. -->
     </div>
   </details>
 </main>
@@ -154,6 +155,7 @@ const LINKS = {
   fraud: "https://rsqian.github.io/pymc_fraud_detection/"
 };
 document.querySelectorAll(".link").forEach(el => {
+  if (el.getAttribute("href")) return;      // links that already have an address
   const url = LINKS[el.dataset.link];
   if (url) el.href = url;
   else { el.classList.add("soon"); el.setAttribute("aria-disabled", "true"); el.querySelector(".d").textContent += " (page coming soon)"; }
