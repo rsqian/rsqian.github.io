@@ -29,14 +29,14 @@ p{margin:.4rem 0}
 
 /* hero */
 .hero{display:grid;gap:2.5rem;align-items:end}
-@media (min-width:44rem){.hero{grid-template-columns:minmax(0,1fr) 19rem}}
-h1{font-size:clamp(4.5rem,17vw,9rem);line-height:.9;font-weight:700;letter-spacing:-.045em;margin:0}
-.lede{font-size:1.35rem;max-width:26rem;margin:1.4rem 0 0;color:var(--slate)}
-.replay{display:block;width:min(100%,19rem);padding:0;border:0;background:none;cursor:pointer;color:var(--ink)}
+@media (min-width:44rem){.hero{grid-template-columns:minmax(0,1fr) 14rem}}
+h1{font-size:clamp(3.5rem,13vw,6.5rem);line-height:.9;font-weight:700;letter-spacing:-.045em;margin:0}
+.lede{font-size:1.25rem;max-width:26rem;margin:1rem 0 0;color:var(--slate)}
+.replay{display:block;width:min(100%,14rem);padding:0;border:0;background:none;cursor:pointer;color:var(--ink)}
 .replay svg{display:block;width:100%;height:auto;border:1.5px solid var(--ink)}
 .tour{fill:none;stroke:var(--amber);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
 
-h2{font-size:1.6rem;font-weight:700;margin:5rem 0 .2rem;letter-spacing:-.01em}
+h2{font-size:1.4rem;font-weight:700;margin:3.5rem 0 .6rem;letter-spacing:-.01em}
 .sub{margin:0 0 1.2rem}
 
 /* projects */
@@ -64,6 +64,14 @@ summary small{grid-column:2;font:400 1.05rem var(--body);color:var(--slate)}
 .entry{padding:.9rem 0;border-top:1px dashed var(--rule)}
 .entry:first-child{border-top:0}
 .entry h4{margin:0;font:700 1.1rem var(--head)}
+.player{display:block;width:100%;height:120px;margin-top:.6rem;border:1.5px solid var(--ink);background:var(--rule)}
+.link{display:block;padding:.7rem 0;border-top:1px dashed var(--rule);color:var(--ink);text-decoration:none}
+.link:first-child{border-top:0}
+.link .t{display:block;font:700 1.1rem var(--head)}
+.link .d{display:block;color:var(--slate);font-size:1.05rem}
+.link:hover .t{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.link.soon{cursor:default}
+.link.soon:hover .t{text-decoration:none}
 </style>
 </head>
 <body>
@@ -71,33 +79,30 @@ summary small{grid-column:2;font:400 1.05rem var(--body);color:var(--slate)}
   <header class="hero">
     <div>
       <h1>Rose</h1>
-      <p class="lede">Math problems, music, and notes on how I think about AI, plus a few small things I have built.</p>
+      <p class="lede">Math, music, chess, and AI, plus the things I build along the way.</p>
     </div>
     <button class="replay" id="replay" type="button" aria-label="Replay the knight’s tour animation"></button>
   </header>
 
   <h2>Projects</h2>
-  <p class="soft sub">Each one lives on its own page.</p>
-  <a class="proj" data-link="knight">
-    <div>
-      <h3>Knight games</h3>
-      <p class="soft">A distance heatmap, a fork puzzle, and a chase after a drunk knight. All played on one page.</p>
-      <span class="go"></span>
+  <details open data-noun="project">
+    <summary>Chess <span class="count"></span><small>Games and tools built around the knight and the board.</small></summary>
+    <div class="slot">
+      <a class="link" data-link="knight"><span class="t">Knight games</span><span class="d">A distance heatmap, a fork puzzle, and a chase after a drunk knight.</span></a>
+      <a class="link" data-link="board"><span class="t">Piece board</span><span class="d">Set up positions, solve mate in 1 and mate in 2 puzzles, and keep an archive of what I tried.</span></a>
     </div>
-    <div class="mini" id="mini" aria-hidden="true"></div>
-  </a>
-  <a class="proj" data-link="fraud">
-    <div>
-      <h3>PyMC fraud detection</h3>
-      <p class="soft">Won Best PyMC Engineer at the hackathon. A Bayesian fraud detection project for Crestline Community Bank, built with PyMC.</p>
-      <span class="go"></span>
+  </details>
+  <details data-noun="project">
+    <summary>Hackathons <span class="count"></span><small>Projects built at hackathons.</small></summary>
+    <div class="slot">
+      <a class="link" data-link="fraud"><span class="t">PyMC fraud detection</span><span class="d">Won Best PyMC Engineer. A Bayesian fraud detection project for Crestline Community Bank, built with PyMC.</span></a>
+      <!-- To add another hackathon project, copy a link block above and paste it here. Then add its address under LINKS in the script at the bottom of this page. -->
     </div>
-  </a>
+  </details>
 
   <h2>Notebook</h2>
-  <p class="soft sub">Short entries that grow over time. Open one to read it.</p>
-
-  <details>
+  
+  <details data-noun="entry">
     <summary>Math problems <span class="count"></span><small>Problems I have worked through, and the idea that unlocked each one.</small></summary>
     <div class="slot">
       <!-- To add an entry, copy this block and paste it above this comment:
@@ -110,15 +115,31 @@ summary small{grid-column:2;font:400 1.05rem var(--body);color:var(--slate)}
     </div>
   </details>
 
-  <details>
+  <details data-noun="entry">
     <summary>Music <span class="count"></span><small>What I am playing, listening to, and learning.</small></summary>
+    <div class="slot">
+      <!-- The Liszt recording is saved below. To show it again, delete the two lines that contain only the comment markers. -->
+      <!--
+      <div class="entry">
+        <h4>Liszt, Hungarian Rhapsody No. 2</h4>
+        <p>My recording.</p>
+        <iframe class="player" title="Recording of Liszt, Hungarian Rhapsody No. 2" loading="lazy"
+          src="https://drive.google.com/file/d/1j4osYl9TdDQHe6FZ9yOBWSKAh2kaqXsH/preview"></iframe>
+        <p><a href="https://drive.google.com/file/d/1j4osYl9TdDQHe6FZ9yOBWSKAh2kaqXsH/view">Open in Google Drive</a></p>
+      </div>
+      -->
+    </div>
+  </details>
+
+  <details data-noun="entry">
+    <summary>AI thinking <span class="count"></span><small>Notes on how I reason about models.</small></summary>
     <div class="slot">
       <!-- Copy the entry block from Math problems to add one here. -->
     </div>
   </details>
 
-  <details>
-    <summary>AI thinking <span class="count"></span><small>Notes on how I reason about models.</small></summary>
+  <details data-noun="entry">
+    <summary>Random thoughts <span class="count"></span><small>Short notes that don’t fit anywhere else.</small></summary>
     <div class="slot">
       <!-- Copy the entry block from Math problems to add one here. -->
     </div>
@@ -129,18 +150,19 @@ summary small{grid-column:2;font:400 1.05rem var(--body);color:var(--slate)}
 // Where each project goes. Leave a link empty to show "Page coming soon".
 const LINKS = {
   knight: "https://rsqian.github.io/Chess_Knight_heatmap/",
+  board: "https://rsqian.github.io/chess_board_quiz/",
   fraud: "https://rsqian.github.io/pymc_fraud_detection/"
 };
-document.querySelectorAll(".proj").forEach(el => {
-  const url = LINKS[el.dataset.link], go = el.querySelector(".go");
-  if (url) { el.href = url; go.textContent = "Open the project"; }
-  else { el.classList.add("soon"); el.setAttribute("aria-disabled", "true"); go.textContent = "Page coming soon"; }
+document.querySelectorAll(".link").forEach(el => {
+  const url = LINKS[el.dataset.link];
+  if (url) el.href = url;
+  else { el.classList.add("soon"); el.setAttribute("aria-disabled", "true"); el.querySelector(".d").textContent += " (page coming soon)"; }
 });
 
-// Entry counts for the notebook slots.
+// Item counts on each group.
 document.querySelectorAll("details").forEach(d => {
-  const n = d.querySelectorAll(".entry").length;
-  d.querySelector(".count").textContent = n === 0 ? "No entries yet" : n === 1 ? "1 entry" : n + " entries";
+  const n = d.querySelectorAll(".link, .entry").length, noun = d.dataset.noun;
+  d.querySelector(".count").textContent = n === 0 ? "No " + noun.replace("y", "ie") + "s yet" : n + " " + (n === 1 ? noun : noun.replace("y", "ie") + "s");
 });
 
 // Hero: a closed knight's tour (64 squares, each visited once) drawn across the board.
@@ -167,23 +189,6 @@ function drawTour() {
 }
 btn.addEventListener("click", drawTour);
 drawTour();
-
-// Small distance heatmap on the Knight games row (knight on d4).
-const COLORS = ["#fde725","#7ad151","#22a884","#2a788e","#414487","#472d7b","#440154"];
-const dist = Array(64).fill(-1); dist[27] = 0; const q = [27];
-for (let h = 0; h < q.length; h++) {
-  const x = q[h] % 8, y = Math.floor(q[h] / 8);
-  for (const [dx, dy] of [[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]]) {
-    const nx = x + dx, ny = y + dy;
-    if (nx < 0 || nx > 7 || ny < 0 || ny > 7) continue;
-    const n = ny * 8 + nx;
-    if (dist[n] === -1) { dist[n] = dist[q[h]] + 1; q.push(n); }
-  }
-}
-const mini = document.getElementById("mini");
-for (let r = 7; r >= 0; r--) for (let f = 0; f < 8; f++) {
-  const c = document.createElement("i"); c.style.background = COLORS[dist[r * 8 + f]]; mini.appendChild(c);
-}
 </script>
 </body>
 </html>
