@@ -6,7 +6,7 @@
 <title>Quote wall</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Familjen+Grotesk:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Familjen+Grotesk:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{
   --limestone:#E9ECEF; --paper:#F6F7F9; --ink:#0B1F3A; --slate:#4A5A6E; --amber:#E0A800; --teal:#0F766E; --rule:#C8D0D9;
@@ -14,10 +14,11 @@
   --body:"Newsreader",Georgia,"Times New Roman",serif;
   /* Latin glyphs use Cormorant italic; Chinese falls through to the system Kaiti fonts */
   --quote:"Cormorant Garamond","Newsreader",Georgia,"Kaiti SC","STKaiti","KaiTi","楷体","BiauKai","DFKai-SB","AR PL UKai CN",serif;
+  --wood:#9B8573; --gold:#D9B15F;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
-  :root{--limestone:#0B1320; --paper:#121C2D; --ink:#E8EDF3; --slate:#9FB0C3; --amber:#F2C230; --teal:#5EC4BA; --rule:#223046; color-scheme:dark}
+  :root{--limestone:#0B1320; --paper:#121C2D; --ink:#E8EDF3; --slate:#9FB0C3; --amber:#F2C230; --teal:#5EC4BA; --rule:#223046; --wood:#6B5B4E; color-scheme:dark}
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--limestone);color:var(--ink);font:1.2rem/1.65 var(--body)}
@@ -27,7 +28,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offse
 .back{display:inline-block;margin-bottom:1.5rem;font:700 1rem/1.4 var(--head);text-decoration:none}
 .back:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 h1{font:700 clamp(3rem,10vw,5rem)/.95 var(--head);letter-spacing:-.045em;margin:0 0 .8rem}
-.lede{color:var(--slate);max-width:30rem;margin:0 0 2.6rem}
+.lede{color:var(--slate);max-width:30rem;margin:0}
+.top{display:grid;gap:2rem;align-items:start;margin-bottom:2.6rem}
+@media (min-width:44rem){.top{grid-template-columns:minmax(0,1fr) auto}}
 
 #wall{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:1.4rem 1.2rem}
 .q{margin:0;position:relative;width:var(--w);max-width:100%;margin-top:var(--dy);padding:1.5rem 1.4rem 1.2rem;
@@ -80,6 +83,41 @@ h1{font:700 clamp(3rem,10vw,5rem)/.95 var(--head);letter-spacing:-.045em;margin:
 .steps li span{display:block;font:italic 500 1.35rem/1.25 var(--quote)}
 .steps li + li::before{content:"\2193";display:block;margin:.25rem 0;color:var(--amber);font:700 1rem/1 var(--head)}
 .asof{display:block;margin-top:.4rem;font:500 .9rem/1.4 var(--head);letter-spacing:.02em;color:var(--teal)}
+.mini{display:block;width:13rem;padding:0;border:0;background:none;color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.mini-shelf{display:flex;align-items:flex-end;gap:3px;height:5.8rem;padding:0 .6rem;border-bottom:8px solid var(--wood);box-shadow:0 8px 8px -6px rgba(11,31,58,.4);transform:rotate(1.2deg);transform-origin:left bottom}
+.ms{position:relative;flex:none;width:var(--mw);height:var(--mh);border-radius:2px 2px 0 0;box-shadow:inset -2px 0 0 rgba(0,0,0,.18);
+  background:linear-gradient(90deg,rgba(255,255,255,.2),rgba(0,0,0,.18)),var(--pat,none),var(--c);transition:transform .2s ease;transition-delay:calc(var(--i)*25ms)}
+.ms::before,.ms::after{content:"";position:absolute;left:0;right:0;height:1px;background:var(--gold)}
+.ms::before{top:8px}.ms::after{bottom:8px}
+.rib{position:absolute;top:-6px;left:50%;width:7px;height:12px;margin-left:-3.5px;background:var(--amber);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+.mini:hover .ms,.mini:focus-visible .ms{transform:translateY(-5px)}
+.mini-cap{display:block;margin-top:1.1rem}
+.mini-k{display:block;font:700 .75rem/1.2 var(--head);letter-spacing:.09em;text-transform:uppercase;color:var(--teal)}
+.mini-n{display:block;font:italic 400 1rem/1.35 var(--body);color:var(--slate)}
+.sh-dlg{width:min(30rem,94vw);max-height:90vh;padding:0;border:1px solid var(--gold);border-radius:14px;background:#151311;color:#F1E6D2;font:1.1rem/1.65 var(--body);overflow:auto}
+.sh-dlg::backdrop{background:rgba(8,12,18,.65)}
+.sh-dlg button:focus-visible{outline:3px solid #F1E6D2;outline-offset:3px}
+.sh-in{padding:1.5rem 1.5rem 1.8rem}
+.sh-close{position:absolute;top:.6rem;right:.9rem;border:0;background:transparent;color:#F1E6D2;font:inherit;font-size:1.6rem;line-height:1;cursor:pointer;z-index:3}
+.sh-title{margin:0;text-align:center;font:700 2.4rem/1.1 "Dancing Script","Brush Script MT",cursive}
+.sh-sub{margin:.2rem 0 1rem;text-align:center;color:#A89C8B;font-size:1rem}
+.sh-sub b{color:var(--gold);font-weight:400}
+.sh-hero{display:block;width:min(300px,84%);margin:0 auto -6px;position:relative;z-index:2}
+#sh-stack{padding-bottom:6px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.6))}
+.sbook{position:relative;display:grid;place-items:center;border:0;padding:0;height:var(--h);width:var(--w);margin:-3px 0 0 calc((100% - var(--w))/2 + var(--off));border-radius:10px / 16px;
+  background:linear-gradient(rgba(255,255,255,.16),rgba(0,0,0,.24)),var(--pat,none),var(--c);box-shadow:inset 0 -2px 0 rgba(0,0,0,.35);cursor:pointer;transition:transform .2s ease}
+.sbook:hover,.sbook:focus-visible{transform:translateX(14px)}
+.sbook::before,.sbook::after{content:"";position:absolute;top:9px;bottom:9px;width:6px;border:solid var(--gold);border-width:0 1px;opacity:.9}
+.sbook::before{left:5%}.sbook::after{right:5%}
+.splate{position:relative;z-index:1;padding:2px 22px;border-radius:999px;border:1px solid var(--gold);background:var(--c);font:700 1.3rem/1.3 "Dancing Script","Brush Script MT",cursive;max-width:78%;text-align:center}
+.sstar{position:absolute;z-index:1;right:7.5%;top:50%;transform:translateY(-50%);font-size:15px}
+.sh-back{border:0;background:none;padding:0;margin:0 0 .8rem;color:var(--gold);font:700 1rem/1.4 var(--head);cursor:pointer}
+.sh-back:hover{text-decoration:underline;text-underline-offset:4px}
+.sh-strip{height:10px;border-radius:3px;margin-bottom:1rem}
+#sh-detail h2{margin:0;font:700 1.9rem/1.25 "Dancing Script","Brush Script MT",cursive}
+.sh-meta{color:var(--gold);margin:.1rem 0 .4rem;font-size:1.15rem}
+@media (prefers-reduced-motion:reduce){.ms,.sbook{transition:none}}
+@media (max-width:420px){.splate{font-size:1.15rem;padding:2px 14px}}
 .dim{opacity:.22}
 .dim:hover{opacity:.6}
 .empty{color:var(--slate);text-align:center}
@@ -90,10 +128,68 @@ h1{font:700 clamp(3rem,10vw,5rem)/.95 var(--head);letter-spacing:-.045em;margin:
 <body>
 <main>
   <a class="back" href="/">← Back to home</a>
-  <h1>Quote wall</h1>
-  <p class="lede">Lines I have read lately and keep thinking about.<span class="asof">As of Dec 5, 2026</span></p>
+  <div class="top">
+    <div>
+      <h1>Quote wall</h1>
+      <p class="lede">Lines I have read lately and keep thinking about.<span class="asof">As of Dec 5, 2026</span></p>
+    </div>
+    <button class="mini" id="mini" type="button" aria-haspopup="dialog">
+      <div class="mini-shelf" id="mini-shelf" aria-hidden="true"></div>
+      <span class="mini-cap"><span class="mini-k">Now reading</span><span class="mini-n" id="mini-n"></span></span>
+    </button>
+  </div>
   <div id="wall"></div>
 </main>
+
+<dialog id="sh-dlg" class="sh-dlg" aria-labelledby="sh-title">
+  <button class="sh-close" id="sh-close" type="button" aria-label="Close">×</button>
+  <div class="sh-in">
+    <div id="sh-list">
+      <h2 class="sh-title" id="sh-title">Bookshelf</h2>
+      <p class="sh-sub">Click a book to see its author. <b>✦</b> marks what I'm reading now.</p>
+      <svg class="sh-hero" viewBox="0 0 300 200" role="img" aria-label="An open book with flowers growing out of it">
+    <defs>
+      <g id="daisy">
+        <g fill="#F2C85B">
+          <ellipse cy="-15" rx="5" ry="12"/><ellipse cy="-15" rx="5" ry="12" transform="rotate(36)"/><ellipse cy="-15" rx="5" ry="12" transform="rotate(72)"/><ellipse cy="-15" rx="5" ry="12" transform="rotate(108)"/><ellipse cy="-15" rx="5" ry="12" transform="rotate(144)"/><ellipse cy="-15" rx="5" ry="12" transform="rotate(180)"/><ellipse cy="-15" rx="5" ry="12" transform="rotate(216)"/><ellipse cy="-15" rx="5" ry="12" transform="rotate(252)"/><ellipse cy="-15" rx="5" ry="12" transform="rotate(288)"/><ellipse cy="-15" rx="5" ry="12" transform="rotate(324)"/>
+        </g>
+        <circle r="7" fill="#D98E2B"/>
+      </g>
+      <g id="red">
+        <g fill="#E0705B">
+          <ellipse cy="-8" rx="5.5" ry="9"/><ellipse cy="-8" rx="5.5" ry="9" transform="rotate(72)"/><ellipse cy="-8" rx="5.5" ry="9" transform="rotate(144)"/><ellipse cy="-8" rx="5.5" ry="9" transform="rotate(216)"/><ellipse cy="-8" rx="5.5" ry="9" transform="rotate(288)"/>
+        </g>
+        <circle r="3.2" fill="#D9B15F"/>
+      </g>
+      <path id="leaf" d="M0 0C14-24 42-28 64-18 46-2 20 8 0 0Z"/>
+    </defs>
+    <g fill="none" stroke="#6F8B5B" stroke-width="2" stroke-linecap="round">
+      <path d="M150 158C150 120 150 90 150 62"/>
+      <path d="M146 158C130 120 100 100 82 66"/>
+      <path d="M144 158C126 140 108 126 94 104"/>
+      <path d="M154 158C170 130 200 100 218 74"/>
+      <path d="M158 158C184 134 220 108 240 66"/>
+    </g>
+    <g fill="#7E9D62"><use href="#leaf" transform="translate(150 118) rotate(-30) scale(.95)"/><use href="#leaf" transform="translate(152 104) rotate(-150) scale(.9)" fill="#9DB878"/><use href="#leaf" transform="translate(172 128) rotate(-12) scale(.8)" fill="#5E7F55"/></g>
+    <use href="#daisy" transform="translate(150 50) scale(1.15) rotate(8)"/>
+    <use href="#red" transform="translate(80 62) scale(1.35)"/>
+    <use href="#red" transform="translate(93 100) scale(1.1) rotate(20)"/>
+    <g fill="#E9917A"><ellipse cx="218" cy="68" rx="6" ry="12" transform="rotate(20 218 68)"/><ellipse cx="241" cy="58" rx="5" ry="10" transform="rotate(14 241 58)"/></g>
+    <path d="M26 160Q88 140 150 160L150 176Q88 156 26 176Z" fill="#C9C3DE" stroke="#D9B15F" stroke-width="2"/>
+    <path d="M274 160Q212 140 150 160L150 176Q212 156 274 176Z" fill="#DAD5E8" stroke="#D9B15F" stroke-width="2"/>
+    <path d="M30 168Q88 150 150 168M270 168Q212 150 150 168" fill="none" stroke="#9A93B8" stroke-width="1"/>
+    <path d="M150 160V176" stroke="#D9B15F" stroke-width="2"/>
+  </svg>
+      <div id="sh-stack"></div>
+    </div>
+    <div id="sh-detail" hidden>
+      <button class="sh-back" id="sh-back" type="button">← All books</button>
+      <div class="sh-strip" id="sh-strip"></div>
+      <h2 id="sh-dtitle"></h2>
+      <p class="sh-meta" id="sh-dmeta"></p>
+    </div>
+  </div>
+</dialog>
 
 <script>
 /* ===== Add quotes here: one entry per quote =====
@@ -213,6 +309,69 @@ function render(){
   if (!QUOTES.length) { const p = document.createElement("p"); p.className = "empty"; p.textContent = "No quotes yet."; wall.appendChild(p); }
 }
 render();
+
+/* ===== Your bookshelf: one entry per book =====
+   status: "reading" | "done" | "want"  (reading books get a ribbon and show under "Now reading")
+   color: spine color; pat: "vine" | "flowers" | "dots" | "plain"
+   h: spine thickness in px (60-84); w: spine length in % (88-100); off: sideways nudge in px */
+const BOOKS = [
+  { title:"Human Compatible", author:"Stuart Russell", status:"reading", color:"#3FA6A0", pat:"vine", h:70, w:94, off:-4 },
+  { title:"Becoming Trader Joe", author:"Joe Coulombe", status:"reading", color:"#E0705B", pat:"flowers", h:76, w:100, off:5 },
+  { title:"Meditations", author:"Marcus Aurelius", status:"reading", color:"#2F4A3E", pat:"vine", h:66, w:96, off:-2 },
+  { title:"The Iliad", author:"Homer", status:"reading", color:"#6B2D4D", pat:"dots", h:82, w:100, off:6 },
+  { title:"Perspective et composition faciles", author:"Lisa Herzog", status:"reading", color:"#E3A93A", pat:"flowers", h:76, w:92, off:-6 },
+  { title:"The Dialogues of Plato", author:"Plato", status:"reading", color:"#7F95C8", pat:"plain", h:68, w:98, off:2 }
+];
+const STATUS = { reading:"Reading", done:"Read", want:"Want to read" };
+const uri = s => 'url("data:image/svg+xml,' + encodeURIComponent(s) + '")';
+const PATTERNS = {
+  vine: uri("<svg xmlns='http://www.w3.org/2000/svg' width='34' height='20'><path d='M0 10h34' stroke='rgba(255,255,255,.3)'/><path d='M6 10c2-6 6-7 10-6-1 4-4 6-10 6zM6 10c2 6 6 7 10 6-1-4-4-6-10-6zM23 10c2-6 6-7 10-6-1 4-4 6-10 6zM23 10c2 6 6 7 10 6-1-4-4-6-10-6z' fill='rgba(255,255,255,.24)'/></svg>"),
+  flowers: uri("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='36'><g fill='#fff'><circle cx='10' cy='10' r='5'/><circle cx='32' cy='27' r='5'/></g><g fill='#C9822B'><circle cx='10' cy='10' r='2'/><circle cx='32' cy='27' r='2'/></g></svg>"),
+  dots: uri("<svg xmlns='http://www.w3.org/2000/svg' width='30' height='24'><circle cx='6' cy='6' r='2' fill='#D9B15F'/><circle cx='21' cy='18' r='2' fill='#D9B15F'/><path d='M0 12c6-6 10-6 15 0s10 6 15 0' stroke='rgba(255,255,255,.2)' fill='none'/></svg>"),
+  plain: "none"
+};
+const hashStr = s => [...s].reduce((a, c) => a + c.charCodeAt(0), 0);
+const textColor = hex => { const n = parseInt(hex.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) > 128 ? "#2A2420" : "#F6EEDD"; };
+
+// Miniature shelf in the corner
+(function(){
+  const shelf = document.getElementById("mini-shelf");
+  BOOKS.forEach((b, i) => {
+    const s = document.createElement("span"); s.className = "ms";
+    s.style.cssText = `--c:${b.color};--mw:${Math.round(b.h * .24)}px;--mh:${54 + (hashStr(b.title) % 5) * 5}px;--i:${i}`;
+    if (b.status === "reading") { const r = document.createElement("span"); r.className = "rib"; s.appendChild(r); }
+    shelf.appendChild(s);
+  });
+  const reading = BOOKS.filter(b => b.status === "reading").map(b => b.title);
+  document.getElementById("mini-n").textContent = reading.length
+    ? reading.slice(0, 2).join(", ") + (reading.length > 2 ? " +" + (reading.length - 2) + " more" : "")
+    : "Nothing right now";
+  document.getElementById("mini").setAttribute("aria-label", "Open my bookshelf. Now reading: " + (reading.join(", ") || "nothing right now"));
+})();
+
+// Bookshelf panel
+(function(){
+  const dlg = document.getElementById("sh-dlg"), list = document.getElementById("sh-list"), detail = document.getElementById("sh-detail"), stack = document.getElementById("sh-stack");
+  const show = which => { list.hidden = which !== "list"; detail.hidden = which !== "detail"; };
+  BOOKS.forEach(b => {
+    const s = document.createElement("button"); s.type = "button"; s.className = "sbook";
+    s.style.cssText = `--c:${b.color};--pat:${PATTERNS[b.pat] || "none"};--h:${b.h}px;--w:${b.w}%;--off:${b.off}px;color:${textColor(b.color)}`;
+    const p = document.createElement("span"); p.className = "splate"; p.textContent = b.title; s.appendChild(p);
+    if (b.status === "reading") { const st = document.createElement("span"); st.className = "sstar"; st.textContent = "\u2726"; s.appendChild(st); }
+    s.setAttribute("aria-label", `${b.title}, ${b.author}, ${STATUS[b.status]}`);
+    s.addEventListener("click", () => {
+      document.getElementById("sh-dtitle").textContent = b.title;
+      document.getElementById("sh-dmeta").textContent = b.author;
+      document.getElementById("sh-strip").style.background = b.color;
+      show("detail"); dlg.scrollTop = 0;
+    });
+    stack.appendChild(s);
+  });
+  document.getElementById("mini").addEventListener("click", () => { show("list"); dlg.showModal(); });
+  document.getElementById("sh-back").addEventListener("click", () => { show("list"); dlg.scrollTop = 0; });
+  document.getElementById("sh-close").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+})();
 </script>
 </body>
 </html>
