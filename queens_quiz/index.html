@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>King + Queen vs King Endgame Trainer</title>
+<style>
+:root{--bg:#faf8f4;--fg:#222;--mut:#666;--card:#fff;--bd:#ddd;--acc:#2f6fed;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17181b;--fg:#eee;--mut:#9a9aa2;--card:#222428;--bd:#3a3c42;--acc:#6b9bff}}
+:root[data-theme="dark"]{--bg:#17181b;--fg:#eee;--mut:#9a9aa2;--card:#222428;--bd:#3a3c42;--acc:#6b9bff}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,"PingFang SC","Noto Sans SC",sans-serif;padding:12px;display:flex;justify-content:center}
+main{width:100%;max-width:440px}
+h1{font-size:18px;margin:4px 0 8px}
+#bw{container-type:inline-size;width:100%}
+#board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border:2px solid var(--fg);border-radius:4px;overflow:hidden;user-select:none}
+.c{aspect-ratio:1;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;font-size:11cqw;line-height:1;position:relative;cursor:pointer}
+.l{background:#f0d9b5}.d{background:#b58863}
+.k{font-size:12.5cqw}
+.w{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,0 0 3px #000}
+.b{color:#111;text-shadow:0 0 1px #fff}
+.sel{box-shadow:inset 0 0 0 4px #4caf50}
+.tg::after{content:"";width:28%;height:28%;border-radius:50%;background:rgba(40,160,70,.65);position:absolute}
+.hint{box-shadow:inset 0 0 0 4px #f5a623}
+.chk{background:#e0554a!important}
+#st{margin:10px 0;padding:10px 12px;background:var(--card);border:1px solid var(--bd);border-radius:10px;min-height:46px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+button{flex:1;padding:10px 6px;font:inherit;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);cursor:pointer}
+button.p{background:var(--acc);color:#fff;border-color:var(--acc)}
+button:disabled{opacity:.5}
+#log{font-size:13px;color:var(--mut);margin-bottom:10px;word-break:break-all}
+details{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;font-size:14px}
+summary{cursor:pointer;font-weight:600}
+li{margin:4px 0}
+#board.flip{transform:rotate(180deg)}#board.flip .c{transform:rotate(180deg)}
+</style>
+</head>
+<body>
+<main>
+<h1>♛ King + Queen vs King Trainer</h1>
+<div class="row"><button id="sw" class="p">Play as White ♔</button><button id="sb">Play as Black ♚</button></div>
+<div id="bnote" style="display:none;margin:0 0 10px;padding:10px 12px;background:var(--card);border:1px solid var(--bd);border-radius:10px;font-size:14px">⚠ <b>White is deliberately imperfect</b> and may blunder. Look for weaknesses: capture the queen when it is left unprotected next to your king, or hope White stumbles into a stalemate. You get a hint here when White slips.<br><label>White accuracy: <select id="lv" style="font:inherit;padding:2px 4px"><option value="s">Sloppy</option><option value="n" selected>Normal</option><option value="p">Perfect</option></select></label></div>
+<div id="bw"><div id="board"></div></div>
+<div id="st">Computing all positions…</div>
+<div class="row">
+<button class="p" id="nw">New game</button>
+<button id="hn">Hint</button>
+<button id="au">Auto-play</button>
+<button id="un">Undo</button>
+</div>
+<div id="log"></div>
+<details open><summary>How to solve it</summary>
+<ol>
+<li><b>Fence the king with the queen.</b> Place the queen a knight's move away from the black king so it is boxed into a shrinking region.</li>
+<li><b>Shrink the box.</b> Each queen move only reduces the black king's space, while your king walks closer.</li>
+<li><b>Drive it to the edge.</b> Once the black king is on the rim, bring your king to the opposition (same line, one square between).</li>
+<li><b>Mate.</b> Put the queen next to the black king, protected by your king.</li>
+<li><b>Watch for traps:</b> stalemate (black has no legal move but is not in check) and hanging the queen (a king can capture an unprotected queen next to it).</li>
+</ol>
+<p style="color:var(--mut);margin:6px 0">All positions are solved by retrograde analysis. Black always picks the longest resistance. Every new game starts from a random position. Playing Black? White is deliberately imperfect: if it leaves the queen unprotected next to your king, capture it for a draw; if White stalemates you, that is a draw too.</p>
+</details>
+</main>
+<script>
+const SZ=262144,D=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+const adj=[];for(let s=0;s<64;s++){const r=s>>3,c=s&7,a=[];for(const[dr,dc]of D){const R=r+dr,C=c+dc;if(R>=0&&R<8&&C>=0&&C<8)a.push(R*8+C)}adj.push(a)}
+const isAdj=(a,b)=>Math.abs((a>>3)-(b>>3))<=1&&Math.abs((a&7)-(b&7))<=1;
+function qatt(q,t,k){const dr=(t>>3)-(q>>3),dc=(t&7)-(q&7);if(!dr&&!dc)return false;if(dr&&dc&&Math.abs(dr)!==Math.abs(dc))return false;
+let r=(q>>3)+Math.sign(dr),c=(q&7)+Math.sign(dc);while(r*8+c!==t){if(r*8+c===k)return false;r+=Math.sign(dr);c+=Math.sign(dc)}return true}
+const rep=new Int32Array(SZ*8).fill(-1),cap=new Uint8Array(SZ),cnt=new Uint8Array(SZ),BD=new Uint8Array(SZ).fill(255),W=new Uint8Array(SZ),vd=new Uint8Array(SZ),wv=new Uint8Array(SZ);
+const ix=(k,q,b)=>(k*64+q)*64+b;
+// 生成白方着法: 每项=(黑方局面<<7)|(目标<<1)|是否后
+function gen(wk,wq,bk,out){let n=0;
+for(const k of adj[wk]){if(k===wq||isAdj(k,bk))continue;out[n++]=(ix(k,wq,bk)<<7)|(k<<1)}
+for(const[dr,dc]of D){let r=(wq>>3)+dr,c=(wq&7)+dc;while(r>=0&&r<8&&c>=0&&c<8){const t=r*8+c;if(t===wk||t===bk)break;out[n++]=(ix(wk,t,bk)<<7)|(t<<1)|1;r+=dr;c+=dc}}
+return n}
+function solve(){
+for(let wk=0;wk<64;wk++)for(let wq=0;wq<64;wq++)for(let bk=0;bk<64;bk++){ 
+if(wk===wq||wq===bk||wk===bk||isAdj(wk,bk))continue;const s=ix(wk,wq,bk);vd[s]=1;const chk=qatt(wq,bk,wk);if(!chk)wv[s]=1;
+let n=0,cp=0;for(const nb of adj[bk]){if(nb===wk||isAdj(nb,wk))continue;if(nb===wq){cp=1;continue}if(qatt(wq,nb,wk))continue;rep[s*8+n++]=ix(wk,wq,nb)}
+cnt[s]=n;if(cp)cap[s]=2;else if(n===0){if(chk)BD[s]=0;else cap[s]=1}}
+const out=new Int32Array(40);
+for(let n=1;n<=40;n++){let ch=0;
+if(n>1)for(let s=0;s<SZ;s++){if(!vd[s]||BD[s]!==255||cap[s]||!cnt[s])continue;let m=0,ok=1;for(let i=0;i<cnt[s];i++){const w=W[rep[s*8+i]];if(!w){ok=0;break}if(w>m)m=w}if(ok)BD[s]=m}
+for(let s=0;s<SZ;s++){if(!wv[s]||W[s])continue;const n2=gen(s>>12,(s>>6)&63,s&63,out);for(let i=0;i<n2;i++){if(BD[out[i]>>7]<n){W[s]=n;ch++;break}}}
+if(!ch)break}}
+// ---- UI ----
+let wk,wq,bk,hist=[],logArr=[],sel=-1,over=false,hintMv=null,auto=null,side="w",turn="w",ready=false,note="";
+const $=id=>document.getElementById(id),bd=$("board"),sq=s=>"abcdefgh"[s&7]+(8-(s>>3));
+for(let i=0;i<64;i++){const d=document.createElement("div");d.className="c "+((((i>>3)+(i&7))&1)?"d":"l");d.dataset.s=i;bd.appendChild(d)}
+const cells=[...bd.children];
+const say=t=>$("st").innerHTML=t;
+const logAdd=t=>{logArr.push(t);$("log").textContent=logArr.join("  ")};
+const S=()=>ix(wk,wq,bk);
+const snap=()=>hist.push([wk,wq,bk,turn,logArr.length]);
+function moves(){const o=new Int32Array(40),n=gen(wk,wq,bk,o);return[...o.slice(0,n)]}
+function bMoves(){const s=S(),r=[];for(let i=0;i<cnt[s];i++)r.push(rep[s*8+i]&63);if(cap[s]===2)r.push(wq);return r}
+function best(){const ms=moves();let b=null,bv=999;for(const m of ms){const v=BD[m>>7];if(v<bv){bv=v;b=m}}return b}
+function bestBlack(){const s=S();if(cap[s]===2)return wq;let m=-1,c=[];for(let i=0;i<cnt[s];i++){const r=rep[s*8+i],w=W[r];if(w>m){m=w;c=[r&63]}else if(w===m)c.push(r&63)}return c[Math.random()*c.length|0]}
+function render(){cells.forEach((c,i)=>{c.className="c "+((((i>>3)+(i&7))&1)?"d":"l");c.textContent=""});
+const put=(s,ch,cl)=>{cells[s].textContent=ch;cells[s].classList.add(cl)};
+put(wk,"♚","w");put(wq,"♛","w");put(bk,"♚","b");cells[wk].classList.add("k");cells[bk].classList.add("k");
+if(qatt(wq,bk,wk))cells[bk].classList.add("chk");
+if(sel>=0){cells[sel].classList.add("sel");if(side==="w"){for(const m of moves())if(((m&1)?wq:wk)===sel)cells[(m>>1)&63].classList.add("tg")}else for(const t of bMoves())cells[t].classList.add("tg")}
+if(hintMv){cells[hintMv.from].classList.add("hint");cells[hintMv.to].classList.add("hint")}
+bd.classList.toggle("flip",side=== "b");$("bnote").style.display=side=== "b"?"block":"none";$("sw").classList.toggle("p",side=== "w");$("sb").classList.toggle("p",side=== "b")}
+function prompt(){const s=S();
+if(side=== "w"){say(`Your move (White). Forced mate in <b>${W[s]}</b>.`);return}
+if(cap[s]===2){hintMv={from:bk,to:wq};say(`<b>⚠ White blundered — the queen is hanging!</b> Capture it with your king on <b>${sq(wq)}</b> for a draw.`);return}
+say(note+"Your move (Black). Resist as long as you can and wait for White to slip."+(BD[s]>0&&BD[s]<255?` Best-play mate in <b>${BD[s]}</b> more.`:""))}
+const LV={s:[.15,.25],n:[.07,.2],p:null},pick=a=>a[Math.random()*a.length|0];
+function whiteChoice(){const L=LV[$("lv").value];if(side!=="b"||auto||!L)return best();
+const ms=moves();let bv=999;for(const m of ms)bv=Math.min(bv,BD[m>>7]);
+const hang=ms.filter(m=>cap[m>>7]!==0),slow=ms.filter(m=>BD[m>>7]>bv&&BD[m>>7]<255),r=Math.random();
+if(r<L[0]&&hang.length)return pick(hang);
+if(r<L[0]+L[1]&&slow.length)return pick(slow);
+return best()}
+function stop(){if(auto){clearInterval(auto);auto=null}$("au").textContent="Auto-play"}
+function end(msg,kind){stop();over=kind;sel=-1;hintMv=null;say(msg);render()}
+function settle(){
+if(turn=== "b"){const s=S();
+if(cap[s]===1)return end(side=== "b"?"Stalemate — you escaped with a draw! 🎉":"Stalemate — black has no legal move and is not in check. Draw.","draw");
+if(cnt[s]===0&&cap[s]===0)return end(side=== "b"?"Checkmate — White wins.":"Checkmate! 🎉 White wins.",side=== "b"?"loss":"win")}
+if(auto)say("Auto-playing…");
+else if((turn=== "w")==(side=== "w"))prompt();
+else{if(turn=== "w")doWhite(whiteChoice());else doBlack(bestBlack());return}
+render()}
+function doWhite(m){if(side=== "w")snap();const to=(m>>1)&63;
+if(side=== "b"){const pw=W[S()],bs=m>>7;note=(cap[bs]===0&&BD[bs]+1>pw)?`<b>White slipped:</b> mate is now ${BD[bs]+1} moves away instead of ${pw}. `:""}
+if(m&1){logAdd("Q"+sq(to));wq=to}else{logAdd("K"+sq(to));wk=to}
+turn="b";sel=-1;hintMv=null;settle()}
+function doBlack(t){if(side=== "b")snap();sel=-1;hintMv=null;
+if(t===wq){bk=wq;logAdd("…Kxq");return end(side=== "b"?"You captured the queen — draw! 🎉":"The black king captured your queen — draw. Keep the queen away from the king or protected by your own king.","draw")}
+bk=t;logAdd("…K"+sq(t));turn="w";settle()}
+function newGame(){stop();const c=[],min=side=== "w"?2:3;for(let s=0;s<SZ;s++)if(wv[s]&&W[s]>=min)c.push(s);
+const s=c[Math.random()*c.length|0];wk=s>>12;wq=(s>>6)&63;bk=s&63;
+note="";hist=[];logArr=[];$("log").textContent="";sel=-1;over=false;hintMv=null;turn="w";
+if(side=== "b")doWhite(best());else{prompt();render()}}
+bd.onclick=e=>{const t=e.target.closest(".c");if(!t||over||auto)return;if((turn=== "w")!==(side=== "w"))return;
+const s=+t.dataset.s;hintMv=null;
+if(sel>=0){if(side=== "w"){const m=moves().find(m=>((m&1)?wq:wk)===sel&&((m>>1)&63)===s);if(m)return doWhite(m)}
+else if(bMoves().includes(s))return doBlack(s)}
+sel=side=== "w"?((s===wk||s===wq)?s:-1):(s===bk?s:-1);render()};
+$("nw").onclick=()=>{if(ready)newGame()};
+$("sw").onclick=()=>{if(!ready)return;side="w";newGame()};
+$("sb").onclick=()=>{if(!ready)return;side="b";newGame()};
+$("hn").onclick=()=>{if(over||auto||!ready)return;sel=-1;
+if(side=== "w"){const m=best();hintMv={from:(m&1)?wq:wk,to:(m>>1)&63};say(`Hint: ${(m&1)?"Queen":"King"} → <b>${sq(hintMv.to)}</b> (mate follows within ${BD[m>>7]+1} moves)`)}
+else{const t=bestBlack();hintMv={from:bk,to:t};say(`Hint: King → <b>${sq(t)}</b>${t===wq?" (captures the queen!)":" (the most stubborn defence)"}`)}
+render()};
+$("un").onclick=()=>{if(!hist.length)return;stop();note="";const h=hist.pop();[wk,wq,bk,turn]=h;logArr.length=h[4];$("log").textContent=logArr.join("  ");over=false;sel=-1;hintMv=null;prompt();render()};
+$("au").onclick=()=>{if(!ready)return;if(auto){stop();settle();return}if(over)return;sel=-1;hintMv=null;$("au").textContent="Pause";say("Auto-playing…");
+auto=setInterval(()=>{if(over)return stop();if(turn=== "w")doWhite(best());else doBlack(bestBlack())},800);render()};
+setTimeout(()=>{solve();ready=true;newGame()},30);
+</script>
+</body>
+</html>
