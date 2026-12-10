@@ -86,10 +86,11 @@ summary small{grid-column:2;font:400 1.05rem var(--body);color:var(--slate)}
 
   <h2>Projects</h2>
   <details open data-noun="project">
-    <summary>Chess <span class="count"></span><small>Games and tools built around the knight and the board.</small></summary>
+    <summary>Chess <span class="count"></span><small>Games, puzzles, and endgame practice built around the knight, the queen, and the board.</small></summary>
     <div class="slot">
       <a class="link" data-link="knight"><span class="t">Knight games</span><span class="d">A distance heatmap, a fork puzzle, and a chase after a drunk knight.</span></a>
       <a class="link" data-link="board"><span class="t">Piece board</span><span class="d">Set up positions, solve mate in 1 and mate in 2 puzzles, and keep an archive of what I tried.</span></a>
+      <a class="link" data-link="queens"><span class="t">Queens quiz</span><span class="d">Practice the king and queen checkmate against a lone king, as White or as Black.</span></a>
     </div>
   </details>
   <details data-noun="project">
@@ -153,6 +154,7 @@ summary small{grid-column:2;font:400 1.05rem var(--body);color:var(--slate)}
 const LINKS = {
   knight: "https://rsqian.github.io/Chess_Knight_heatmap/",
   board: "https://rsqian.github.io/chess_board_quiz/",
+  queens: "queens_quiz/",
   fraud: "https://rsqian.github.io/pymc_fraud_detection/"
 };
 document.querySelectorAll(".link").forEach(el => {
