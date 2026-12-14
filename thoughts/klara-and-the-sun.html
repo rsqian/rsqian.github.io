@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Substitute or Extension? Inspired by Klara and the Sun</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6f6f4;--ink:#242628;--soft:#686c70;--sun:#f2b63c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.2rem/1.75 "EB Garamond",Georgia,serif}
+/* the sun crosses the page as the reader scrolls */
+.sun{position:fixed;width:110px;height:110px;border-radius:50%;pointer-events:none;z-index:-1;
+  left:calc(6% + var(--p,0) * (88% - 110px));
+  top:calc(70px - sin(var(--p,0) * 180deg) * 46px);
+  background:radial-gradient(circle,var(--sun) 0 35%,rgba(242,182,60,.3) 55%,transparent 71%)}
+main{max-width:38rem;margin:0 auto;padding:2rem 1.25rem 6rem}
+a{color:var(--soft);font-size:1rem}
+header{margin:7rem 0 3rem}
+h1{font-size:clamp(2.2rem,7vw,3.4rem);line-height:1.1;font-weight:400;margin:0 0 .75rem}
+header p{margin:0;color:var(--soft);font-style:italic}
+h2{font-size:1.35rem;line-height:1.35;margin:3.5rem 0 1rem}
+.lead{font-size:1.4rem;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="sun" aria-hidden="true"></div>
+<main>
+<a href="../">Back to home</a>
+<header>
+<h1>Artificial Intelligence: Substitute or Extension?</h1>
+<p>Inspired by <cite>Klara and the Sun</cite></p>
+<p><time datetime="2026-12-13">December 13, 2026</time></p>
+</header>
+
+<p class="lead">In <cite>Klara and the Sun</cite>, an artificial friend is asked not only to keep a girl company, but perhaps one day to become her. Is AI, then, a substitute for human beings, or an extension of them?</p>
+
+<h2>Substitute: the ultimate mind-reading machine</h2>
+<p>It stores every millisecond’s glimpse of thought: those on the surface, such as a spark of inspiration in the blink of an eye, and those buried in deeper layers. There are doors upon doors into the subconscious, and in each room, boxes upon boxes waiting to be opened. It reaches even what lies so deep that the owner has never noticed it. Then comes the trigger. Can AI be trusted with it, or will it pull every lever within its reach?</p>
+
+<h2>Extension: from mortality to immortality</h2>
+<p>Will it be like something out of Greek myth? A life could be replayed with different choices made, as in a multiverse, folded into a space-time cube of four, five, or even more dimensions. Would people accept such an extension while they are still alive? And is it moral to let part of that extension replace part of its owner?</p>
+
+<h2>Ownership and trust</h2>
+<p>This raises the question of whether ownership still means what it used to in an AI-driven world. Do we still claim it as whole persons, or do we acknowledge that some parts of us are no longer our own? Once we notice the border between what belongs to us and what belongs to AI, will we redraw it as circumstances change? Or, having handed something over once, will we leave it in AI’s hands by default?</p>
+<p>Ownership and trust have both become transferable. Once we trust something that can think for us, will we think less or more? Will we make wiser decisions or sloppier ones? And will we become more free, or less?</p>
+</main>
+<script>
+function move(){
+  var h=document.documentElement.scrollHeight-innerHeight;
+  document.documentElement.style.setProperty('--p',h>0?Math.min(1,Math.max(0,scrollY/h)):0);
+}
+addEventListener('scroll',move,{passive:true});
+addEventListener('resize',move);
+move();
+</script>
+</body>
+</html>
