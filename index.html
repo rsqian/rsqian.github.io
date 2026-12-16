@@ -90,7 +90,7 @@ summary small{grid-column:2;font:400 1.05rem var(--body);color:var(--slate)}
     <div class="slot">
       <a class="link" data-link="knight"><span class="t">Knight games</span><span class="d">A distance heatmap, a fork puzzle, and a chase after a drunk knight.</span></a>
       <a class="link" data-link="board"><span class="t">Piece board</span><span class="d">Set up positions, solve mate in 1 and mate in 2 puzzles, and keep an archive of what I tried.</span></a>
-      <a class="link" href="queens_quiz/"><span class="t">Queens quiz</span><span class="d">Practice the king and queen checkmate against a lone king, as White or as Black.</span></a>
+      <a class="link" data-link="queens"><span class="t">Queens quiz</span><span class="d">Practice the king and queen checkmate against a lone king, as White or as Black.</span></a>
     </div>
   </details>
   <details data-noun="project">
@@ -135,6 +135,7 @@ summary small{grid-column:2;font:400 1.05rem var(--body);color:var(--slate)}
   <details data-noun="entry">
     <summary>AI thinking <span class="count"></span><small>Notes on how I reason about models.</small></summary>
     <div class="slot">
+      <a class="link" href="thoughts/klara-and-the-sun.html"><span class="t">Artificial Intelligence: substitute or extension?</span><span class="d">Inspired by Klara and the Sun.</span></a>
       <!-- Copy the entry block from Math problems to add one here. -->
     </div>
   </details>
@@ -151,7 +152,6 @@ summary small{grid-column:2;font:400 1.05rem var(--body);color:var(--slate)}
     <div class="slot">
       <a class="link" href="thoughts/calligraphy-flourishes.html"><span class="t">Thoughts on the principles of calligraphy flourishes</span><span class="d">Spaces, angles, and balance, and why flourishes are like blossoms.</span></a>
       <a class="link" href="quotes.html"><span class="t">Quote wall</span><span class="d">Lines I have read lately and keep thinking about.</span></a>
-      <a class="link" href="thoughts/after-ishiguro.html"><span class="t">After reading Kazuo Ishiguro</span><span class="d">Klara waiting for the sun, Stevens watching the day end — a sketchbook book review.</span></a>
       <!-- To add a note, copy the link above, change its title, description, and address, and point it at a new page in the thoughts folder. -->
     </div>
   </details>
@@ -160,8 +160,9 @@ summary small{grid-column:2;font:400 1.05rem var(--body);color:var(--slate)}
 <script>
 // Where each project goes. Leave a link empty to show "Page coming soon".
 const LINKS = {
-  knight: "https://rsqian.github.io/knight_game/",
-  board: "https://rsqian.github.io/piece_board/",
+  knight: "https://rsqian.github.io/Chess_Knight_heatmap/",
+  board: "https://rsqian.github.io/chess_board_quiz/",
+  queens: "queens_quiz/",
   fraud: "https://rsqian.github.io/pymc_fraud_detection/"
 };
 document.querySelectorAll(".link").forEach(el => {
