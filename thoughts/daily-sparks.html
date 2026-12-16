@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Sparks — Ten Thousand Whys</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1F3A; --navy2:#12294B; --paper:#F7F3E9; --ink:#1C2A3A; --slate:#5A6B7D;
+  --amber:#E0A800; --teal:#0F766E; --teal-soft:#BFE3DE; --rule:#D8D2C2;
+  --head:"Familjen Grotesk","Helvetica Neue",Arial,sans-serif;
+  --body:"Newsreader",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:#E9ECEF;color:var(--ink);font:1.15rem/1.65 var(--body);
+  background-image:radial-gradient(rgba(11,31,58,.10) 1.5px,transparent 1.6px);background-size:34px 34px}
+main{max-width:60rem;margin:0 auto;padding:1.2rem 1rem 3rem}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;color:var(--navy);margin-bottom:1rem}
+.top a{color:var(--navy);text-decoration:none;font:500 .95rem var(--head)}
+.top a:hover{text-decoration:underline;text-underline-offset:4px}
+.top .col{font:700 .85rem var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+
+/* the book */
+.book{position:relative;perspective:1600px}
+.page{background:var(--paper);border-radius:14px;min-height:min(78svh,44rem);padding:clamp(1.4rem,4vw,2.6rem);
+  box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 0 0 1px var(--rule);
+  transform-origin:left center;backface-visibility:hidden}
+.page.turning{animation:turn .45s ease}
+@keyframes turn{from{transform:rotateY(-14deg);opacity:.35}to{transform:rotateY(0);opacity:1}}
+@media (prefers-reduced-motion:reduce){.page.turning{animation:none}}
+
+/* cover */
+.cover{height:100%;color:var(--navy);text-align:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  box-shadow:0 18px 50px rgba(11,31,58,.18),inset 0 0 0 2px #7FC8C8,inset 0 0 0 12px #FBF6E9,inset 0 0 0 13px rgba(127,200,200,.7)}
+.cover h1{font:700 clamp(2.2rem,6vw,3.4rem)/1.1 var(--head);letter-spacing:-.02em;margin:1.2rem 0 0}
+.cover .bulb{display:block;width:min(38vw,11rem);height:auto;aspect-ratio:120/150;flex:none;margin:1rem auto}
+.cover-inner{display:flex;flex-direction:column;align-items:center;justify-content:space-between;height:100%}
+.cover .sub{font-style:italic;color:var(--teal);margin:0 0 1.2rem}
+.cover .hint{font:500 .85rem var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--slate);margin-bottom:.4rem}
+
+/* entry pages */
+.kicker{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;border-bottom:1px solid var(--rule);padding-bottom:.7rem;margin-bottom:1.4rem}
+.kicker .book-name{font:700 .85rem var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.kicker .date{font:500 .95rem var(--head);color:var(--slate)}
+.entry h2{font:700 clamp(1.7rem,4.5vw,2.4rem)/1.2 var(--head);letter-spacing:-.015em;margin:0 0 1.2rem;max-width:24ch}
+.entry h2 .hl{background:linear-gradient(transparent 62%,var(--teal-soft) 62%);padding:0 .1em}
+.cols{columns:1}
+.cols p{margin:0 0 1em;break-inside:avoid}
+.cols .punch{font-weight:600}
+.nav button:focus-visible,.top a:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+
+
+
+/* the book: two-page spread with a spine */
+.book{position:relative;perspective:2000px}
+.spread{display:grid;grid-template-columns:1fr 1fr;border-radius:10px;overflow:hidden;
+  box-shadow:0 24px 60px rgba(11,31,58,.35);min-height:min(76svh,42rem)}
+.spread.closed{grid-template-columns:1fr;max-width:30rem;margin:0 auto}
+.leaf{background:var(--paper);padding:clamp(1.3rem,3.5vw,2.4rem);position:relative;overflow:hidden}
+.leaf.left{background:linear-gradient(to right,#F1EBDA,#F7F3E9 88%,#E4DCC6)}
+.leaf.right{background:linear-gradient(to left,#F1EBDA,#F7F3E9 88%,#E4DCC6)}
+.spread.closed .leaf{background:linear-gradient(160deg,#FFFDF6,#F7F3E9)}
+.leaf.flip-next{animation:flipNext .55s ease;transform-origin:left center}
+.leaf.flip-prev{animation:flipPrev .55s ease;transform-origin:right center}
+@keyframes flipNext{from{transform:rotateY(-72deg);opacity:.25}to{transform:rotateY(0);opacity:1}}
+@keyframes flipPrev{from{transform:rotateY(72deg);opacity:.25}to{transform:rotateY(0);opacity:1}}
+@media (prefers-reduced-motion:reduce){.leaf.flip-next,.leaf.flip-prev{animation:none}}
+@media (max-width:44rem){
+  .spread{grid-template-columns:1fr}
+  .leaf.left{display:none}
+  .spread.closed .leaf.left{display:block}
+}
+.titlepage{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;height:100%;gap:.6rem}
+.titlepage .tp-title{font:700 1.6rem var(--head);letter-spacing:-.01em}
+.titlepage .tp-sub{font-style:italic;color:var(--slate)}
+.endpage{display:flex;align-items:center;justify-content:center;height:100%;color:var(--slate);font-style:italic;text-align:center}
+
+/* floating doodles, from the original sketch */
+.doodles{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:14px}
+.doodles span{position:absolute;font-size:1.3rem;opacity:.85;animation:float 5s ease-in-out infinite}
+.doodles .d1{top:1rem;left:1.2rem}
+.doodles .d2{top:1.1rem;right:1.3rem;color:#C0392B;animation-delay:1.2s}
+.doodles .d3{bottom:1.2rem;right:1.4rem;color:#C0392B;animation-delay:2.1s}
+.doodles .d4{bottom:1rem;left:1.3rem;color:var(--amber);animation-delay:.6s}
+.doodles .d5{top:42%;right:.7rem;color:#5FB3B5;font-size:1rem;animation-delay:1.7s}
+.doodles .d6{top:58%;left:.7rem;color:var(--amber);font-size:1rem;animation-delay:2.8s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-7px) rotate(5deg)}}
+@media (prefers-reduced-motion:reduce){.doodles span{animation:none}}
+
+/* nav */
+.nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.1rem;color:var(--navy)}
+.nav button{font:700 1rem var(--head);color:var(--navy);background:rgba(255,255,255,.55);border:1px solid rgba(11,31,58,.35);
+  border-radius:999px;padding:.55rem 1.3rem;cursor:pointer}
+.nav button:hover:not(:disabled){background:#fff}
+.nav button:disabled{opacity:.35;cursor:default}
+.nav .where{font:500 .95rem var(--head);color:var(--slate);text-align:center}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <a href="../">&larr; Rose</a>
+    <span class="col">Daily Sparks</span>
+  </div>
+
+  <div class="book">
+    <section class="spread closed" id="spread" aria-live="polite"></section>
+  </div>
+
+  <nav class="nav" aria-label="Turn pages">
+    <button id="prev" type="button">&larr; Prev</button>
+    <span class="where" id="where"></span>
+    <button id="next" type="button">Next &rarr;</button>
+  </nav>
+</main>
+
+<script>
+/* To add a spark: copy one entry block, paste it at the TOP of the list
+   (newest first), and change the date, question, and paragraphs.
+   Wrap the last line in <span class="punch">…</span> if it is the punchline. */
+const ENTRIES = [
+  {
+    date: "December 15, 2026",
+    question: "Why do empty hangers huddle?",
+    body: [
+      "I put my empty hangers in one bag, neatly. A few days later, I found them all tangled together.",
+      "The culprit is us. Every grab bumps the neighbours, hooks catch, and nothing puts them back. There are far more messy arrangements than neat ones.",
+      "That is the spirit of entropy increasing: left to random shuffling, things drift toward the states there are more of. (A closet isn&rsquo;t a sealed thermodynamic system, so think of it as a cousin of the second law, not a proof.)",
+      "<span class=\"punch\">Order needs a caretaker. Mess just needs one careless pull.</span>"
+    ]
+  },
+  {
+    date: "December 15, 2026",
+    question: "Why do &ldquo;used brush&rdquo; fingers help my repeated octaves (lots and lots of repetition)?",
+    body: [
+      "I imagine my fingers as soft brushes that have been used many times, with a slightly sticky texture. And then my repeated octaves are solved. How is that possible?",
+      "My hunch: my brain is tricked, to some extent, into believing my fingers are shaped perfectly for the repetition, so it stops fixating on the pressure in my muscles.",
+      "The likely science: one vivid picture replaces a dozen instructions. &ldquo;Soft&rdquo; invites the hand to stop gripping, &ldquo;sticky&rdquo; keeps the fingers close to the keys, and less wasted effort means there really is less pressure to notice."
+    ]
+  }
+];
+
+function coverHTML() {
+  return `<div class="cover-inner">
+    <h1>Ten Thousand Whys</h1>
+    <svg class="bulb" viewBox="0 0 120 150" aria-hidden="true">
+      <g fill="none" stroke="#E0A800" stroke-width="3.5" stroke-linecap="round">
+        <circle cx="60" cy="58" r="34"/>
+        <path d="M46 84 L52 58 L60 70 L68 58 L74 84"/>
+        <path d="M60 10v10M24 24l7 7M96 24l-7 7M12 58h10M98 58h10M24 92l7-7M96 92l-7-7"/>
+      </g>
+      <g stroke="#5FB3B5" stroke-width="3.5" stroke-linecap="round">
+        <path d="M46 104h28M48 114h24M53 124h14"/>
+      </g>
+    </svg>
+    <p class="sub">sparks from daily life, by Rose</p>
+    <p class="hint">Turn the page &rarr;</p>
+  </div>`;
+}
+
+function entryHTML(e) {
+  return `<div class="entry">
+    <div class="kicker"><span class="book-name">Ten Thousand Whys</span><span class="date">${e.date}</span></div>
+    <h2><span class="hl">${e.question}</span></h2>
+    <div class="cols">${e.body.map(p => `<p>${p}</p>`).join("")}</div>
+  </div>`;
+}
+
+const spreadEl = document.getElementById("spread");
+const whereEl = document.getElementById("where");
+const prevBtn = document.getElementById("prev");
+const nextBtn = document.getElementById("next");
+let index = 0;       // 0 = closed cover, 1..n = spark on the right page
+let direction = 1;
+
+const DOODLES = '<div class="doodles" aria-hidden="true"><span class="d1">\u{1F4A1}</span><span class="d2">\u266A</span><span class="d3">\u266B</span><span class="d4">\u2726</span><span class="d5">\u2727</span><span class="d6">\u2605</span></div>';
+
+function render() {
+  index = Math.max(0, Math.min(index, ENTRIES.length));
+  const flip = direction > 0 ? " flip-next" : " flip-prev";
+  if (index === 0) {
+    spreadEl.className = "spread closed";
+    spreadEl.innerHTML = `<div class="leaf left cover${flip}">${coverHTML()}${DOODLES}</div>`;
+    whereEl.textContent = "Cover";
+  } else {
+    spreadEl.className = "spread";
+    const left = index === 1
+      ? `<div class="titlepage"><div class="tp-title">Ten Thousand Whys</div><div class="tp-sub">sparks from daily life, by Rose</div></div>`
+      : entryHTML(ENTRIES[index - 2]);
+    spreadEl.innerHTML =
+      `<div class="leaf left">${left}${DOODLES}</div>` +
+      `<div class="leaf right${flip}">${entryHTML(ENTRIES[index - 1])}${DOODLES}</div>`;
+    whereEl.textContent = `Spark ${index} of ${ENTRIES.length}`;
+  }
+  prevBtn.disabled = index === 0;
+  nextBtn.disabled = index === ENTRIES.length;
+}
+
+prevBtn.addEventListener("click", () => { direction = -1; index--; render(); });
+nextBtn.addEventListener("click", () => { direction = 1; index++; render(); });
+spreadEl.addEventListener("click", e => {
+  if (index < ENTRIES.length && e.clientX > spreadEl.getBoundingClientRect().left + spreadEl.offsetWidth / 2) {
+    direction = 1; index++; render();
+  }
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight" && index < ENTRIES.length) { direction = 1; index++; render(); }
+  if (e.key === "ArrowLeft" && index > 0) { direction = -1; index--; render(); }
+});
+let touchX = null;
+spreadEl.addEventListener("touchstart", e => { touchX = e.touches[0].clientX; }, { passive: true });
+spreadEl.addEventListener("touchend", e => {
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX; touchX = null;
+  if (dx < -50 && index < ENTRIES.length) { direction = 1; index++; render(); }
+  if (dx > 50 && index > 0) { direction = -1; index--; render(); }
+}, { passive: true });
+
+render();
+</script>
+</body>
+</html>
