@@ -41,6 +41,7 @@
   }
   .keys.bottom { top: auto; bottom: 0; box-shadow: 0 -2px 14px rgba(120, 90, 50, 0.12); }
   .keys.bottom i.b::after { top: auto; bottom: 0; border-radius: 3px 3px 0 0; }
+  @media (max-width: 700px) { .keys i:nth-child(n+22) { display: none; } }
   .keys i { flex: 1; position: relative; border-right: 1px solid #e5ddd0; }
   .keys i:last-child { border-right: 0; }
   .keys i.b::after {
@@ -109,7 +110,7 @@
 </head>
 <body>
 <main>
-  <div class="keys" aria-hidden="true"><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i><i></i></div>
+  <div class="keys" aria-hidden="true"><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i></i></div>
   <p class="kicker">Rose Shisheng Qian · Piano</p>
   <h1>Selected Recordings</h1>
   <p class="sub">Recitals at ACMA</p>
@@ -140,7 +141,7 @@
     <p><a href="index.html">← Back home</a></p>
   </footer>
 </main>
-<div class="keys bottom" aria-hidden="true"><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i><i></i></div>
+<div class="keys bottom" aria-hidden="true"><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i></i></div>
 <script>
   // Only one track plays at a time
   const players = document.querySelectorAll("audio");
